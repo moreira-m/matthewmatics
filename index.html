@@ -5,41 +5,278 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matthewmatics</title>
+    <meta name="description"
+        content="A creative coding learning path exploring generative art and interactive visuals with p5.js">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --cream: #FAFAFA;
+            --black: #1A1A1A;
+            --gray-light: #F5F5F5;
+            --gray-border: #2A2A2A;
+
+            --accent: #E85D3B;
+            --accent-hover: #D14D2B;
+
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 5rem;
+
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-mono: 'Space Mono', 'Courier New', monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-mono);
+            background-color: var(--cream);
+            color: var(--black);
+            line-height: 1.6;
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--cream);
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 400;
+            color: var(--accent);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.1;
+        }
+
+        .tagline {
+            font-family: var(--font-mono);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--black);
+            margin-bottom: var(--spacing-xs);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .author {
+            font-size: 0.9rem;
+            color: var(--black);
+            opacity: 0.7;
+        }
+
+        .author a {
+            font-weight: 700;
+        }
+
+        .projects-section {
+            background-color: var(--cream);
+            padding: var(--spacing-lg) var(--spacing-md);
+            padding-bottom: var(--spacing-xl);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 400;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .projects-gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        @media (min-width: 768px) {
+            .projects-gallery {
+                grid-template-columns: 1fr 1fr;
+                gap: var(--spacing-xl);
+            }
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            text-decoration: none !important;
+        }
+
+        .card-preview {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: var(--white);
+            border: 2px solid var(--black);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .project-card:hover .card-preview {
+            transform: translateY(-5px);
+            box-shadow: 6px 6px 0px var(--accent);
+            border-color: var(--accent);
+        }
+
+        .card-preview canvas {
+            display: block;
+            max-width: 85%;
+            max-height: 85%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0 var(--spacing-xs);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--black);
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .project-card:hover .card-title {
+            color: var(--accent);
+        }
+
+        .card-meta {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--black);
+            opacity: 0.6;
+        }
+
+        .footer {
+            background-color: var(--cream);
+            padding: var(--spacing-lg) var(--spacing-md);
+            text-align: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            margin-top: auto;
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            color: var(--black);
+            opacity: 0.6;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>My creative coding learning path</h1>
-    <p>by <a href="https://github.com/moreira-m">moreira-m</a></p>
-
-    <section>
-        <div>
-            <h2>Isometric Cubes</h2>
-            <div id="cubes-container"></div>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Matthewmatics</h1>
+            <p class="tagline">A Creative Coding Journey</p>
+            <p class="author">by <a href="https://github.com/moreira-m" target="_blank" rel="noopener">moreira-m</a></p>
         </div>
+    </header>
 
-        <div>
-            <h2>Bricks</h2>
-            <div id="bricks-container"></div>
+    <main class="projects-section">
+        <h2 class="section-title">Project Gallery</h2>
+
+        <div class="projects-gallery">
+
+            <article class="project-card">
+                <div class="card-preview" id="cubes-container">
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Isometric Cubes</h3>
+                    <span class="card-meta">01</span>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="card-preview" id="bricks-container">
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Bricks</h3>
+                    <span class="card-meta">02</span>
+                </div>
+            </article>
+
+            <!-- <article class="project-card">
+                <div class="card-preview" id="vase-container">
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Vase</h3>
+                    <span class="card-meta">03</span>
+                </div>
+            </article> -->
+
         </div>
+    </main>
 
-        <div>
-            <h2>Vase</h2>
-            <div id="vase-container"></div>
-        </div>
-    </section>
-
-    <!-- Styles -->
-    <style>
-
-    </style>
-
+    <footer class="footer">
+        <p>Made with p5.js — 2026</p>
+    </footer>
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
     <script src="/library/first.js"></script>
     <script src="/library/bricks.js"></script>
-    <script src="/library/vase.js"></script>
 </body>
 
 </html>
